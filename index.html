@@ -63,8 +63,10 @@ button{cursor:pointer;border:0;background:none}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:0}
 
 /* quiz sheet */
-.sheet{position:absolute;inset:0;background:var(--shell);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:5}
-.sheet.open{transform:none}
+.sheet{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:460px;background:var(--shell);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;z-index:5}
+.sheet.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pane{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:460px}
+@media(min-width:520px){.sheet,.pane{top:24px;bottom:24px;border-radius:36px;overflow:hidden}}
 .qhead{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 22px) 22px 8px}
 .qhead h2{flex:1;margin:0;font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px}
 .qhead h2 svg{width:20px;height:20px}
@@ -110,7 +112,7 @@ button{cursor:pointer;border:0;background:none}
 .small .sp{flex:1}
 
 /* result popup */
-.veil{position:absolute;inset:0;background:rgba(15,22,32,.6);display:none;align-items:flex-start;justify-content:center;z-index:9;overflow-y:auto;padding:60px 22px 30px}
+.veil{background:rgba(15,22,32,.6);display:none;align-items:flex-start;justify-content:center;z-index:9;overflow-y:auto;padding:60px 22px 30px}
 .veil.open{display:flex}
 .res{width:100%;max-width:330px;background:var(--card);color:var(--cardink);border-radius:18px;padding:22px 22px 20px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;position:relative}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
@@ -133,6 +135,52 @@ button{cursor:pointer;border:0;background:none}
 .ri .c{color:var(--good);font-weight:500;margin-top:4px}
 .ri .y{color:var(--muted)}
 .loading{padding:40px;text-align:center;color:var(--muted)}
+/* browse */
+.bctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 22px 0}
+.bctl input,.bctl select{width:100%;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
+.bctl2{display:flex;align-items:center;gap:10px;padding:10px 22px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.bctl2 .sp{flex:1}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)}
+.sw input{appearance:none;width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked{background:var(--or)}
+.sw input:checked::after{left:21px}
+.bcard{background:var(--tile);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.bcard .bq{font-size:15px;font-weight:500;margin:0 0 10px;line-height:1.5}
+.bcard .bq b{color:var(--or);font-weight:600;margin-right:4px}
+.bo{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;font-size:14px;margin-bottom:4px}
+.bo .k{flex:none;width:24px;height:24px;border-radius:50%;background:var(--tile2);display:grid;place-items:center;font-size:12px;font-weight:600}
+.bcard.show .bo.ok{background:var(--goodbg);color:#14532d}
+.bcard.show .bo.ok .k{background:var(--good);color:#fff}
+.bcard .bx{display:none;margin-top:8px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;line-height:1.55;color:var(--muted)}
+.bcard .bx p{margin:0 0 5px;white-space:pre-wrap}
+.bcard.show .bx{display:block}
+.bcard .tg{margin-top:6px;color:var(--or);font-size:13px;font-weight:500;padding:4px 0}
+.pager{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px}
+.pager button{width:40px;height:40px;border-radius:10px;background:var(--tile);display:grid;place-items:center;font-weight:600}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager input{width:64px;text-align:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:16px}
+.pager span{color:var(--muted);white-space:nowrap}
+/* stars, backup, exam, toast */
+.star{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.star:hover{background:var(--tile2)}
+.star.on{color:#f2b92b}
+.star.on svg path{fill:#f2b92b}
+.bcard{position:relative}
+.bcard .bq{padding-right:34px}
+.bcard .star{position:absolute;top:6px;right:6px;width:36px;height:36px}
+.seenbar{height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:6px 18px 0;overflow:hidden;grid-column:1/-1}
+.seenbar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.foot .ghost{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .ghost{background:var(--tile);color:var(--ink);font-size:13px}
+.bctl2 select{background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:14px;color:var(--ink)}
+.bcount{padding:8px 22px 0;font-size:12px;color:var(--muted)}
+.exam .score{visibility:hidden}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--shell);padding:9px 16px;border-radius:20px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.ri .e{margin-top:6px;color:var(--muted);font-size:12.5px;white-space:pre-wrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -144,8 +192,9 @@ button{cursor:pointer;border:0;background:none}
 
   <main class="body">
     <div class="stat">
-      <div><span>Question Count</span><b id="stCount">–</b></div>
+      <div><span>Questions Seen</span><b id="stCount">–</b></div>
       <div><span>Your Accuracy</span><b id="stAcc">–</b></div>
+      <div class="seenbar"><i id="seenBar"></i></div>
     </div>
 
     <div class="opts-row">
@@ -157,22 +206,41 @@ button{cursor:pointer;border:0;background:none}
 
     <button class="tile" id="randomBtn" type="button">
       <svg viewBox="0 0 40 40"><rect x="5" y="8" width="24" height="24" rx="5" fill="#f5862b"/><rect x="5" y="8" width="24" height="6" rx="3" fill="#ffb066"/><g fill="#fff"><circle cx="11" cy="20" r="2.2"/><circle cx="17" cy="26" r="2.2"/><circle cx="23" cy="20" r="2.2"/></g><path d="M29 14l6 4v14l-6 0z" fill="#c9661a"/></svg>
-      <div><b>Random Quiz</b><span>Shuffled from all questions</span></div>
+      <div><b>Random Quiz</b><span id="randInfo">Unseen questions first</span></div>
     </button>
     <button class="tile" id="serialBtn" type="button">
       <svg viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="3" fill="#dfe8f1"/><rect x="9" y="5" width="22" height="30" rx="3" fill="none" stroke="#8aa0b8" stroke-width="1.5"/><rect x="15" y="2" width="10" height="6" rx="2" fill="#f5862b"/><g fill="#8aa0b8"><rect x="13" y="13" width="3" height="3" rx="1"/><rect x="13" y="20" width="3" height="3" rx="1"/><rect x="13" y="27" width="3" height="3" rx="1"/></g><g fill="#24364b"><rect x="18" y="13.5" width="9" height="2" rx="1"/><rect x="18" y="20.5" width="9" height="2" rx="1"/><rect x="18" y="27.5" width="7" height="2" rx="1"/></g></svg>
       <div><b>Serialized Quiz</b><span>Book order, from Q# above</span></div>
     </button>
+    <button class="tile" id="examBtn" type="button">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="13" fill="#dfe8f1"/><circle cx="20" cy="22" r="13" fill="none" stroke="#8aa0b8" stroke-width="2"/><rect x="17" y="4" width="6" height="5" rx="1.5" fill="#f5862b"/><path d="M20 22V13" stroke="#24364b" stroke-width="2.4" stroke-linecap="round"/><path d="M20 22l6 4" stroke="#f5862b" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="22" r="2" fill="#24364b"/></svg>
+      <div><b>Exam Mode</b><span id="examInfo">75 Qs · 90 min · answers at end</span></div>
+    </button>
     <button class="tile" id="missedBtn" type="button">
       <svg viewBox="0 0 40 40"><path d="M8 8h18l6 6v18H8z" fill="#dfe8f1"/><path d="M26 8v6h6" fill="#b8c7d6"/><path d="M14 18l12 12M26 18L14 30" stroke="#e5484d" stroke-width="3.5" stroke-linecap="round"/></svg>
       <div><b>Missed Questions</b><span id="missedInfo">Nothing missed yet</span></div>
+    </button>
+    <button class="tile" id="bmBtn" type="button">
+      <svg viewBox="0 0 40 40"><path d="M20 5l4.5 9.3 10.2 1.4-7.4 7.1 1.8 10.1L20 28.1l-9.1 4.8 1.8-10.1-7.4-7.1 10.2-1.4z" fill="#f2b92b"/><path d="M20 5l4.5 9.3 10.2 1.4-7.4 7.1 1.8 10.1L20 28.1z" fill="#d99a12"/></svg>
+      <div><b>Bookmarked</b><span id="bmInfo">Tap ☆ on any question to save it</span></div>
+    </button>
+    <button class="tile" id="browseBtn" type="button">
+      <svg viewBox="0 0 40 40"><path d="M6 9c5-2 9-1 14 2v22c-5-3-9-4-14-2z" fill="#dfe8f1"/><path d="M34 9c-5-2-9-1-14 2v22c5-3 9-4 14-2z" fill="#f5862b"/><path d="M20 11v22" stroke="#24364b" stroke-width="1.5"/><g stroke="#8aa0b8" stroke-width="1.6" stroke-linecap="round"><path d="M10 15h6M10 19h6M10 23h5"/></g></svg>
+      <div><b>Browse Questions</b><span>Read page by page with answers</span></div>
     </button>
     <button class="tile" id="resumeBtn" type="button" hidden>
       <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#21b35b"/><path d="M16 13l11 7-11 7z" fill="#fff"/></svg>
       <div><b>Resume</b><span id="resumeInfo"></span></div>
     </button>
 
-    <button class="ghost" id="resetBtn" type="button">RESET STATS</button>
+    <div class="foot">
+      <div class="two">
+        <button class="ghost" id="exportBtn" type="button">⤓ BACK UP</button>
+        <button class="ghost" id="importBtn" type="button">⤒ RESTORE</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="ghost" id="resetBtn" type="button">RESET STATS</button>
+    </div>
     <p class="note">Keys: A–D answer · Enter submit/next · S skip · Esc close</p>
   </main>
 
@@ -180,6 +248,7 @@ button{cursor:pointer;border:0;background:none}
   <section class="sheet" id="sheet" aria-label="Quiz">
     <div class="qhead">
       <h2><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="#f5862b" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9l1.6 3a1 1 0 0 1-.9 1.5H6.8a1 1 0 0 1-.9-1.5z" fill="#f5862b"/></svg><span id="modeName">Random Quiz</span></h2>
+      <button class="star" id="qStar" type="button" aria-label="Bookmark this question"></button>
       <button class="x" id="closeBtn" type="button" aria-label="Close quiz"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="meta"><span id="pos">Quiz : 1 / 1</span><span class="t" id="timer">00:00 min</span></div>
@@ -201,8 +270,39 @@ button{cursor:pointer;border:0;background:none}
     </div>
   </section>
 
+  <!-- browse sheet -->
+  <section class="sheet" id="bsheet" aria-label="Browse questions">
+    <div class="qhead">
+      <h2><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-.5 9 1.5V20c-3-2-6-2.5-9-1.5z" fill="#dfe8f1"/><path d="M21 5c-3-1-6-.5-9 1.5V20c3-2 6-2.5 9-1.5z" fill="#f5862b"/></svg>Browse Questions</h2>
+      <button class="x" id="bClose" type="button" aria-label="Close browse"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="bctl">
+      <input id="bSearch" type="search" placeholder="Search or #number" aria-label="Search questions">
+      <select id="bSize" aria-label="Questions per page"><option value="5">5 / page</option><option value="10" selected>10 / page</option><option value="20">20 / page</option><option value="50">50 / page</option></select>
+    </div>
+    <div class="bctl2">
+      <label class="sw"><input type="checkbox" id="bShow">Show answers</label>
+      <span class="sp"></span>
+      <select id="bFilt" aria-label="Filter questions"><option value="all">All</option><option value="bm">Bookmarked</option><option value="missed">Missed</option><option value="unseen">Unseen</option></select>
+    </div>
+    <div class="bcount" id="bCount"></div>
+    <div class="qwrap" id="blist"></div>
+    <div class="qfoot">
+      <div class="pager">
+        <button type="button" id="bFirst" aria-label="First page">«</button>
+        <button type="button" id="bPrev" aria-label="Previous page">‹</button>
+        <input type="number" id="bPage" min="1" value="1" aria-label="Page number">
+        <span id="bOf">/ 1</span>
+        <button type="button" id="bNext" aria-label="Next page">›</button>
+        <button type="button" id="bLast" aria-label="Last page">»</button>
+      </div>
+      <button class="submit" id="bQuiz" type="button">QUIZ ME ON THIS PAGE</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
   <!-- result pop-up -->
-  <div class="veil" id="veil">
+  <div class="veil pane" id="veil">
     <div style="width:100%;display:flex;flex-direction:column;align-items:center">
       <div class="res" role="dialog" aria-labelledby="resTitle">
         <button class="x xr" id="resClose" type="button" aria-label="Close results"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -255,9 +355,21 @@ function theme(t){ document.documentElement.setAttribute('data-theme', t); $('th
 theme(LS.get('theme', 'dark'));
 $('themeBtn').onclick = () => { const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(t); LS.set('theme', t); };
 
+const STAR = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const getSet = k => new Set(LS.get(k, []));
+function toggleBm(qi){ const b = getSet('bm'); b.has(qi) ? b.delete(qi) : b.add(qi); LS.set('bm', [...b]); return b.has(qi); }
+let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+function examSize(){ const c = +$('countSel').value; return c >= Q.length ? 75 : c; }
 function home(){
   const st = LS.get('stats', {answered:0, correct:0, best:0, sessions:0});
-  $('stCount').textContent = Q.length;
+  const seen = getSet('seen'), left = Q.length - seen.size;
+  $('stCount').textContent = seen.size + '/' + Q.length;
+  $('seenBar').style.width = (100*seen.size/Math.max(1, Q.length)) + '%';
+  $('randInfo').textContent = left ? 'Unseen first · ' + left + ' not seen yet' : 'All seen · fully shuffled';
+  const en = examSize(); $('examInfo').textContent = en + ' Qs · ' + Math.round(en*72/60) + ' min · answers at end';
+  const bm = LS.get('bm', []);
+  $('bmBtn').disabled = !bm.length;
+  $('bmInfo').textContent = bm.length ? bm.length + ' saved' : 'Tap ☆ on any question to save it';
   $('stAcc').textContent = st.answered ? Math.round(100*st.correct/st.answered) + '%' : '–';
   $('sub').textContent = st.answered ? st.answered + ' answered · best streak ' + st.best : Q.length + ' practice questions';
   const missed = LS.get('missed', []);
@@ -265,7 +377,7 @@ function home(){
   $('missedInfo').textContent = missed.length ? missed.length + ' to practise again' : 'Nothing missed yet';
   const sv = LS.get('session', null);
   $('resumeBtn').hidden = !(sv && sv.pos < sv.order.length);
-  if (sv) $('resumeInfo').textContent = (sv.mode === 'serial' ? 'Serialized' : 'Random') + ' · question ' + (sv.pos+1) + ' of ' + sv.order.length;
+  if (sv) $('resumeInfo').textContent = (sv.label || (sv.mode === 'serial' ? 'Serialized' : 'Random')) + ' · question ' + (sv.pos+1) + ' of ' + sv.order.length;
 }
 
 function boot(data){
@@ -274,25 +386,32 @@ function boot(data){
   [10,25,50,100].filter(n => n < Q.length).forEach(n => s.add(new Option(n, n)));
   s.add(new Option('All ' + Q.length, Q.length, true, true));
   $('startNum').max = Q.length;
+  s.onchange = home;
   home();
 }
 
 /* ---------- session ---------- */
 let S = null, tick = null, answered = false, chosen = new Set(), deadline = 0;
-function start(order, mode, label){
-  S = { order, mode, label, pos:0, correct:0, wrong:0, skipped:0, streak:0, best:0, perQ:+$('timerSel').value, results:{}, elapsed:0 };
+function unseenFirst(idx){ const seen = getSet('seen'); return shuffle(idx.filter(i => !seen.has(i))).concat(shuffle(idx.filter(i => seen.has(i)))); }
+function start(order, mode, label, exam){
+  S = { order, mode, label, pos:0, correct:0, wrong:0, skipped:0, streak:0, best:0, perQ:exam ? 0 : +$('timerSel').value, results:{}, elapsed:0, exam:!!exam };
+  if (exam) S.examLeft = order.length * 72000;
   const st = LS.get('stats', {answered:0,correct:0,best:0,sessions:0}); st.sessions++; LS.set('stats', st);
   S.t0 = Date.now(); open();
 }
 function open(){
   $('modeName').textContent = S.label;
+  $('sheet').classList.toggle('exam', !!S.exam);
+  if (S.exam) S.examEnd = Date.now() + (S.examLeft ?? 0);
   $('jumpBox').style.display = S.mode === 'serial' ? 'flex' : 'none';
   $('sheet').classList.add('open'); show();
 }
-function save(){ if (S){ S.elapsed = Math.round((Date.now()-S.t0)/1000); LS.set('session', S); } }
+function save(){ if (S){ if (S.exam && S.examEnd) S.examLeft = Math.max(0, S.examEnd - Date.now()); S.elapsed = Math.round((Date.now()-S.t0)/1000); LS.set('session', S); } }
 function close(){ save(); clearInterval(tick); $('sheet').classList.remove('open'); home(); }
 
-$('randomBtn').onclick = () => start(shuffle(Q.map((_, i) => i)).slice(0, +$('countSel').value), 'random', 'Random Quiz');
+$('randomBtn').onclick = () => start(unseenFirst(Q.map((_, i) => i)).slice(0, +$('countSel').value), 'random', 'Random Quiz');
+$('examBtn').onclick = () => start(unseenFirst(Q.map((_, i) => i)).slice(0, examSize()), 'random', 'Exam Mode', true);
+$('bmBtn').onclick = () => { const b = LS.get('bm', []).filter(i => i < Q.length).sort((x, y) => x - y); if (b.length) start(b, 'serial', 'Bookmarked'); };
 $('serialBtn').onclick = () => {
   const a = Math.min(Math.max(1, +$('startNum').value || 1), Q.length) - 1;
   const idx = Q.map((_, i) => i); start(idx.slice(a).concat(idx.slice(0, a)).slice(0, +$('countSel').value), 'serial', 'Serialized Quiz');
@@ -300,7 +419,7 @@ $('serialBtn').onclick = () => {
 $('missedBtn').onclick = () => { const m = LS.get('missed', []).filter(i => i < Q.length); if (m.length) start(shuffle(m.slice()), 'random', 'Missed Questions'); };
 $('resumeBtn').onclick = () => { S = LS.get('session', null); if (S){ S.t0 = Date.now() - (S.elapsed||0)*1000; open(); } };
 $('resetBtn').onclick = () => {
-  if ($('resetBtn').dataset.armed){ LS.set('stats',{answered:0,correct:0,best:0,sessions:0}); LS.set('missed',[]); LS.set('session',null); delete $('resetBtn').dataset.armed; $('resetBtn').textContent = 'RESET STATS'; home(); return; }
+  if ($('resetBtn').dataset.armed){ LS.set('stats',{answered:0,correct:0,best:0,sessions:0}); LS.set('missed',[]); LS.set('session',null); LS.set('seen',[]); delete $('resetBtn').dataset.armed; $('resetBtn').textContent = 'RESET STATS'; home(); return; }
   $('resetBtn').dataset.armed = 1; $('resetBtn').textContent = 'TAP AGAIN TO CONFIRM';
   setTimeout(() => { delete $('resetBtn').dataset.armed; $('resetBtn').textContent = 'RESET STATS'; }, 3000);
 };
@@ -317,7 +436,9 @@ function show(){
     '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + L(i) + '</span><span class="tx"></span><span class="mk"></span></button>').join('');
   [...$('opts').children].forEach((b, i) => { b.querySelector('.tx').textContent = q.o[i]; b.onclick = () => pick(i); });
   $('exp').innerHTML = '';
-  $('submitBtn').textContent = 'SUBMIT'; $('submitBtn').disabled = true;
+  $('qStar').innerHTML = STAR; $('qStar').classList.toggle('on', getSet('bm').has(S.order[S.pos]));
+  $('pos').textContent = (S.exam ? 'Exam : ' : 'Quiz : ') + (S.pos+1) + ' / ' + S.order.length;
+  $('submitBtn').textContent = S.exam && S.pos === S.order.length-1 ? 'SUBMIT & FINISH' : 'SUBMIT'; $('submitBtn').disabled = true;
   $('skipBtn').disabled = false;
   $('qwrap').scrollTop = 0;
   deadline = S.perQ ? Date.now() + S.perQ*1000 : 0;
@@ -328,6 +449,12 @@ function score(){
 }
 function time(){
   const el = $('timer');
+  if (S.exam){
+    const left = (S.examEnd - Date.now())/1000;
+    el.textContent = fmt(Math.ceil(left)) + ' left'; el.classList.toggle('low', left <= 60);
+    if (left <= 0){ toast("Time's up — exam submitted"); finish(); }
+    return;
+  }
   if (deadline && !answered){
     const left = (deadline - Date.now())/1000;
     el.textContent = fmt(Math.ceil(left)) + ' min'; el.classList.toggle('low', left <= 10);
@@ -348,6 +475,16 @@ function reveal(timedOut){
   answered = true;
   const qi = S.order[S.pos], q = Q[qi], cs = new Set(q.a);
   const ok = !timedOut && chosen.size === cs.size && [...chosen].every(x => cs.has(x));
+  const seen = getSet('seen'); seen.add(qi); LS.set('seen', [...seen]);
+  if (S.exam){
+    const st = LS.get('stats', {answered:0,correct:0,best:0,sessions:0}), missed = getSet('missed');
+    st.answered++;
+    if (ok){ S.correct++; S.streak++; st.correct++; missed.delete(qi); } else { S.wrong++; S.streak = 0; missed.add(qi); }
+    S.best = Math.max(S.best, S.streak); st.best = Math.max(st.best, S.streak);
+    S.results[qi] = { ok, picked:[...chosen] };
+    LS.set('stats', st); LS.set('missed', [...missed]);
+    S.pos++; show(); return;
+  }
   [...$('opts').children].forEach((b, i) => {
     b.disabled = true; b.classList.remove('sel');
     if (cs.has(i)){ b.classList.add('right'); b.querySelector('.mk').innerHTML = TICK; }
@@ -377,6 +514,7 @@ function reveal(timedOut){
 $('submitBtn').onclick = () => { if (!answered){ if (chosen.size) reveal(false); } else { S.pos++; show(); } };
 $('skipBtn').onclick = () => { if (answered) return; S.skipped++; S.results[S.order[S.pos]] = {ok:false, skipped:true, picked:[]}; S.pos++; show(); };
 $('endBtn').onclick = () => finish();
+$('qStar').onclick = () => { const on = toggleBm(S.order[S.pos]); $('qStar').classList.toggle('on', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); };
 $('closeBtn').onclick = close;
 $('jumpBtn').onclick = () => { const n = +$('jumpIn').value, p = S.order.findIndex(i => Q[i].n === n); $('jumpIn').value = ''; if (p >= 0){ S.pos = p; show(); } };
 $('jumpIn').onkeydown = e => { if (e.key === 'Enter') $('jumpBtn').click(); };
@@ -402,11 +540,12 @@ function finish(){
   $('resTitle').textContent = pct >= 75 ? 'Congrats!' : pct >= 50 ? 'Good effort!' : 'Keep practising!';
   $('resPct').textContent = pct + '% Score';
   $('resPct').className = 'pct' + (pct >= 75 ? '' : ' mid');
-  $('resOk').textContent = S.pos >= S.order.length ? 'Quiz completed successfully.' : 'Quiz ended early · ' + (S.order.length - Object.keys(S.results).length) + ' not reached.';
+  $('resOk').textContent = S.exam ? (S.pos >= S.order.length ? 'Exam submitted.' : 'Exam ended · ' + (S.order.length - Object.keys(S.results).length) + ' unanswered.') : S.pos >= S.order.length ? 'Quiz completed successfully.' : 'Quiz ended early · ' + (S.order.length - Object.keys(S.results).length) + ' not reached.';
   $('resAtt').textContent = att + (att === 1 ? ' question' : ' questions');
   $('resCor').textContent = S.correct + (S.correct === 1 ? ' answer' : ' answers');
   $('resTime').textContent = fmt(total);
   $('resStreak').textContent = S.best;
+  if (S.exam) S.order.forEach(qi => { if (!S.results[qi]) S.results[qi] = { ok:false, skipped:true, picked:[] }; });
   const bad = Object.entries(S.results).filter(([, r]) => !r.ok);
   S._wrong = bad.map(([qi]) => +qi);
   $('retryBtn').hidden = !bad.length;
@@ -418,6 +557,7 @@ function finish(){
     d.querySelector('.q').textContent = q.q;
     d.querySelector('.y').textContent = 'Your answer: ' + (r.skipped ? 'skipped' : r.timedOut ? 'timed out' : r.picked.map(L).join(', '));
     d.querySelector('.c').textContent = 'Correct: ' + q.a.map(i => L(i) + '. ' + q.o[i]).join(' | ');
+    if (S.exam && q.e){ const e = document.createElement('div'); e.className = 'e'; e.textContent = q.e; d.appendChild(e); }
     rv.appendChild(d);
   });
   LS.set('session', null);
@@ -428,8 +568,108 @@ const closeRes = () => $('veil').classList.remove('open');
 $('resClose').onclick = closeRes; $('homeBtn').onclick = closeRes;
 $('retryBtn').onclick = () => { closeRes(); if (S._wrong.length) start(shuffle(S._wrong.slice()), 'random', 'Retry Wrong Ones'); };
 
+/* ---------- backup / restore ---------- */
+$('exportBtn').onclick = () => {
+  const data = {};
+  try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith('nclexq_')) data[k] = localStorage.getItem(k); } }catch(e){}
+  const blob = new Blob([JSON.stringify({ app:'nclex-quiz', v:1, saved:new Date().toISOString(), data })], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'nclex-progress-' + new Date().toLocaleDateString('en-CA') + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Backup file saved');
+};
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = () => {
+  const f = $('importFile').files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if (d.app !== 'nclex-quiz' || !d.data) throw 0;
+      Object.entries(d.data).forEach(([k, v]) => { if (k.startsWith('nclexq_')) localStorage.setItem(k, v); });
+      theme(LS.get('theme', 'dark')); home();
+      const st = LS.get('stats', {answered:0}); toast('Progress restored · ' + st.answered + ' answered');
+    }catch(e){ toast("That file isn't a quiz backup"); }
+    $('importFile').value = '';
+  };
+  r.readAsText(f);
+};
+
+/* ---------- browse ---------- */
+const B = { page: LS.get('bpage', 1), size: LS.get('bsize', 10), q: '', list: [] };
+$('bSize').value = B.size;
+function bFilter(){
+  const t = B.q.trim().toLowerCase();
+  const num = t.match(/^#?(\d+)$/);
+  const f = $('bFilt').value, set = f === 'bm' ? getSet('bm') : f === 'missed' ? getSet('missed') : f === 'unseen' ? getSet('seen') : null;
+  B.list = Q.map((_, i) => i).filter(i => {
+    if (set && (f === 'unseen' ? set.has(i) : !set.has(i))) return false;
+    if (!t) return true;
+    const q = Q[i];
+    if (num && q.n === +num[1]) return true;
+    return (q.q + ' ' + q.o.join(' ')).toLowerCase().includes(t);
+  });
+}
+function bRender(){
+  const pages = Math.max(1, Math.ceil(B.list.length / B.size));
+  B.page = Math.min(Math.max(1, B.page), pages);
+  const from = (B.page - 1) * B.size, items = B.list.slice(from, from + B.size), show = $('bShow').checked;
+  $('bPage').value = B.page; $('bPage').max = pages; $('bOf').textContent = '/ ' + pages;
+  $('bFirst').disabled = $('bPrev').disabled = B.page <= 1;
+  $('bNext').disabled = $('bLast').disabled = B.page >= pages;
+  $('bCount').textContent = B.list.length ? 'Showing ' + (from + 1) + '–' + (from + items.length) + ' of ' + B.list.length : '';
+  $('bQuiz').disabled = !items.length;
+  const box = $('blist'); box.innerHTML = '';
+  if (!items.length){ box.innerHTML = '<div class="empty" style="text-align:center;color:var(--muted);padding:30px">No questions here yet.</div>'; return; }
+  items.forEach(qi => {
+    const q = Q[qi], c = document.createElement('div');
+    c.className = 'bcard' + (show ? ' show' : '');
+    c.innerHTML = '<p class="bq"><b></b><span></span></p>' +
+      q.o.map((_, i) => '<div class="bo' + (q.a.includes(i) ? ' ok' : '') + '"><span class="k">' + L(i) + '</span><span class="t"></span></div>').join('') +
+      '<div class="bx"></div><button class="tg" type="button"></button><button class="star" type="button" aria-label="Bookmark">' + STAR + '</button>';
+    const sb = c.querySelector('.star'); sb.classList.toggle('on', getSet('bm').has(qi));
+    sb.onclick = () => { const on = toggleBm(qi); sb.classList.toggle('on', on); toast(on ? 'Bookmarked Q' + q.n : 'Bookmark removed'); };
+    c.querySelector('.bq b').textContent = 'Q' + q.n + '.';
+    c.querySelector('.bq span').textContent = q.q;
+    c.querySelectorAll('.bo .t').forEach((el, i) => el.textContent = q.o[i]);
+    const bx = c.querySelector('.bx');
+    const h = document.createElement('p'); h.style.color = 'var(--good)'; h.style.fontWeight = '600'; h.textContent = 'Answer: ' + q.a.map(L).join(', '); bx.appendChild(h);
+    (q.e || '').split('\n').forEach(line => { const p = document.createElement('p'); p.textContent = line; bx.appendChild(p); });
+    const tg = c.querySelector('.tg');
+    const lab = () => tg.textContent = c.classList.contains('show') ? 'Hide answer' : 'Show answer';
+    lab(); tg.onclick = () => { c.classList.toggle('show'); lab(); };
+    box.appendChild(c);
+  });
+  box.scrollTop = 0;
+  LS.set('bpage', B.page); LS.set('bsize', B.size);
+}
+const bGo = p => { B.page = p; bRender(); };
+$('browseBtn').onclick = () => { bFilter(); $('bsheet').classList.add('open'); bRender(); };
+$('bClose').onclick = () => { $('bsheet').classList.remove('open'); home(); };
+$('bFirst').onclick = () => bGo(1);
+$('bPrev').onclick = () => bGo(B.page - 1);
+$('bNext').onclick = () => bGo(B.page + 1);
+$('bLast').onclick = () => bGo(Infinity);
+$('bPage').onchange = () => bGo(+$('bPage').value || 1);
+$('bSize').onchange = () => { const first = (B.page - 1) * B.size; B.size = +$('bSize').value; B.page = Math.floor(first / B.size) + 1; bRender(); };
+$('bShow').onchange = bRender;
+$('bFilt').onchange = () => { B.page = 1; bFilter(); bRender(); };
+let bt; $('bSearch').oninput = () => { clearTimeout(bt); bt = setTimeout(() => { B.q = $('bSearch').value; B.page = 1; bFilter(); bRender(); }, 200); };
+$('bQuiz').onclick = () => {
+  const from = (B.page - 1) * B.size, items = B.list.slice(from, from + B.size);
+  if (!items.length) return;
+  $('bsheet').classList.remove('open');
+  start(items, 'serial', 'Page ' + B.page + ' Quiz');
+};
+
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
+  if ($('bsheet').classList.contains('open')){
+    if (e.key === 'ArrowRight' && !$('bNext').disabled) bGo(B.page + 1);
+    else if (e.key === 'ArrowLeft' && !$('bPrev').disabled) bGo(B.page - 1);
+    else if (e.key === 'Escape') $('bsheet').classList.remove('open');
+    return;
+  }
   if ($('veil').classList.contains('open')){ if (e.key === 'Escape') closeRes(); return; }
   if (!$('sheet').classList.contains('open')) return;
   const k = e.key.toUpperCase(), q = Q[S.order[S.pos]]; if (!q) return;
